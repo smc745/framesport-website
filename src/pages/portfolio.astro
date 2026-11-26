@@ -1,0 +1,259 @@
+
+---
+import Base from "../layouts/Base.astro";
+
+const sports = ["Football", "Rugby", "Athletics", "Hockey", "Other sports"];
+
+const galleries: Record<string, string[]> = {
+  Football: [
+    "/images/football/football-01.JPG",
+    "/images/football/football-02.JPG",
+    "/images/football/football-03.JPG"
+  ],
+  Rugby: [
+    "/images/rugby/rugby-01.JPG",
+    "/images/rugby/rugby-02.JPG",
+    "/images/rugby/rugby-03.JPG"
+  ],
+  Athletics: [],
+  Hockey: [],
+  "Other sports": []
+};
+---
+
+<Base title="Portfolio | FRAME//SPORT">
+  <main class="wrap">
+    <section class="page-intro">
+      <div class="eyebrow">Selected work</div>
+      <h1>THE <span style="color:var(--accent)">PORTFOLIO.</span></h1>
+      <p>A collection of sporting moments, from the intensity of competition to the emotion beyond the final whistle.</p>
+    </section>
+
+    {sports.map((sport, i) => (
+      <section id={sport.toLowerCase().replace(/\s+/g, "-")} class="sport-section">
+        <div class="eyebrow">0{i + 1} / Gallery</div>
+        <h2>{sport.toUpperCase()}</h2>
+
+        <div class="gallery">
+          {(galleries[sport] ?? []).length > 0 ? (
+            (galleries[sport] ?? []).map((photo, j) => (
+              <div class="gallery-item">
+                <button
+                  class="photo-button"
+                  type="button"
+                  aria-label={`Enlarge ${sport} photograph ${j + 1}`}
+                >
+                  <img
+                    src={photo}
+                    alt={`FRAME//SPORT ${sport} photograph ${j + 1}`}
+                    loading="lazy"
+                  />
+                </button>
+              </div>
+            ))
+          ) : (
+            <div class="gallery-coming-soon">
+              <span>More {sport.toLowerCase()} photography coming soon</span>
+            </div>
+          )}
+        </div>
+      </section>
+    ))}
+  </main>
+
+  <dialog class="lightbox" id="photo-lightbox">
+    <button class="lightbox-close" aria-label="Close image">&times;</button>
+
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+
+    <button class="lightbox-prev" aria-label="Previous photograph">
+      &#10094;
+    </button>
+
+    <img id="lightbox-image" src="" alt="Enlarged sports photograph" />
+
+    <button class="lightbox-next" aria-label="Next photograph">
+      &#10095;
+    </button>
+  </dialog>
+
+  <script>
+    const dialog = document.querySelector<HTMLDialogElement>("#photo-lightbox");
+    const lightboxImage = document.querySelector<HTMLImageElement>("#lightbox-image");
+    const counter = document.querySelector<HTMLDivElement>("#lightbox-counter");
+    const closeButton = document.querySelector<HTMLButtonElement>(".lightbox-close");
+    const prevButton = document.querySelector<HTMLButtonElement>(".lightbox-prev");
+    const nextButton = document.querySelector<HTMLButtonElement>(".lightbox-next");
+
+    const photoButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>(".photo-button")
+    );
+
+    let currentIndex = 0;
+    let touchStartX = 0;
+
+    function showPhoto(index: number) {
+      if (photoButtons.length === 0) return;
+
+      currentIndex = (index + photoButtons.length) % photoButtons.length;
+
+      const image = photoButtons[currentIndex].querySelector<HTMLImageElement>("img");
+
+      if (!image || !lightboxImage) return;
+
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+
+      if (counter) {
+        counter.textContent = `${currentIndex + 1} / ${photoButtons.length}`;
+      }
+    }
+
+    photoButtons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        showPhoto(index);
+        dialog?.showModal();
+      });
+    });
+
+    prevButton?.addEventListener("click", () => {
+      showPhoto(currentIndex - 1);
+    });
+
+    nextButton?.addEventListener("click", () => {
+      showPhoto(currentIndex + 1);
+    });
+
+    closeButton?.addEventListener("click", () => {
+      dialog?.close();
+    });
+
+    dialog?.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog?.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showPhoto(currentIndex - 1);
+      }
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showPhoto(currentIndex + 1);
+      }
+    });
+
+    lightboxImage?.addEventListener("touchstart", (event) => {
+      touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+
+    lightboxImage?.addEventListener("touchend", (event) => {
+      const touchEndX = event.changedTouches[0].clientX;
+      const swipeDistance = touchEndX - touchStartX;
+
+      if (Math.abs(swipeDistance) < 50) return;
+
+      if (swipeDistance > 0) {
+        showPhoto(currentIndex - 1);
+      } else {
+        showPhoto(currentIndex + 1);
+      }
+    }, { passive: true });
+  </script>
+</Base>
+
+<style>
+  .sport-section {
+    padding-top: 38px;
+  }
+
+  .gallery-item img {
+  transform: scale(1);
+  transition: transform .3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.02);
+}
+
+  .photo-button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  .photo-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .gallery-coming-soon {
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .lightbox-counter {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 14px;
+    z-index: 5;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, .75);
+    border: 1px solid #555;
+    color: white;
+    font-size: 30px;
+    width: 48px;
+    height: 60px;
+    cursor: pointer;
+    z-index: 5;
+    transition: .2s;
+  }
+
+  .lightbox-prev {
+    left: 12px;
+  }
+
+  .lightbox-next {
+    right: 12px;
+  }
+
+  .lightbox-prev:hover,
+  .lightbox-next:hover {
+    background: var(--accent);
+    color: #090909;
+  }
+
+  @media (max-width: 600px) {
+    .lightbox-prev,
+    .lightbox-next {
+      width: 38px;
+      height: 48px;
+      font-size: 23px;
+    }
+
+    .lightbox-counter {
+      top: 14px;
+    }
+  }
+</style>

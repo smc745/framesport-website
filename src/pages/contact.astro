@@ -1,0 +1,242 @@
+
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Contact | FRAME//SPORT">
+  <section class="contact-hero wrap">
+    <div class="eyebrow">LET'S WORK TOGETHER</div>
+    <h1>MAKE YOUR<br /><span> MOMENT.</span></h1>
+    <p>
+      Have an event coming up, need coverage for your team, or want to
+      discuss a photography project? I'd love to hear from you.
+    </p>
+  </section>
+
+  <section class="contact-layout wrap">
+    <div class="contact-info">
+      <div class="eyebrow">GET IN TOUCH</div>
+      <h2>LET'S TALK SPORT.</h2>
+      <p>
+        Whether it's match coverage, a tournament, a club partnership or
+        something different, get in touch and let's make it happen.
+      </p>
+
+      <div class="contact-detail">
+        <span>EMAIL</span>
+        <a href="mailto:schristian_sports_photography@proton.me">
+          schristian_sports_photography@proton.me
+        </a>
+      </div>
+
+      <div class="contact-detail">
+        <span>INSTAGRAM</span>
+        <a
+          href="https://www.instagram.com/schristian_sports_photography/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          @schristian_sports_photography ↗
+        </a>
+      </div>
+
+      <div class="contact-detail">
+        <span>LOCATION</span>
+        <p>Hampshire, United Kingdom</p>
+      </div>
+    </div>
+
+    <form
+      class="contact-form"
+      action="mailto:schristian_sports_photography@proton.me"
+      method="post"
+      enctype="text/plain"
+    >
+      <div class="eyebrow">SEND AN ENQUIRY</div>
+
+      <label for="name">YOUR NAME</label>
+      <input id="name" name="Name" type="text" placeholder="Your name" required />
+
+      <label for="email">YOUR EMAIL</label>
+      <input id="email" name="Email" type="email" placeholder="you@example.com" required />
+
+      <label for="organisation">CLUB / ORGANISATION (OPTIONAL)</label>
+      <input id="organisation" name="Organisation" type="text" placeholder="Your club or organisation" />
+
+      <label for="event">WHAT DO YOU NEED?</label>
+      <select id="event" name="Enquiry type" required>
+        <option value="" disabled selected>Select an enquiry type</option>
+        <option>Match photography</option>
+        <option>Tournament coverage</option>
+        <option>Team or club photography</option>
+        <option>Event photography</option>
+        <option>Other enquiry</option>
+      </select>
+
+      <label for="date">EVENT DATE (IF KNOWN)</label>
+      <input id="date" name="Event date" type="date" />
+
+      <label for="message">TELL ME MORE</label>
+      <textarea
+        id="message"
+        name="Message"
+        rows="6"
+        placeholder="Tell me about your event or project..."
+        required
+      ></textarea>
+
+      <button class="btn btn-primary" type="submit">
+        SEND ENQUIRY ↗
+      </button>
+
+      <small>
+        This form opens your email app with your enquiry ready to send.
+      </small>
+    </form>
+  </section>
+</Base>
+
+<style>
+  .contact-hero {
+    padding-top: 90px;
+    padding-bottom: 65px;
+    max-width: 1100px;
+  }
+
+  .eyebrow {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    margin-bottom: 18px;
+  }
+
+  .contact-hero h1 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.85;
+    margin: 0 0 28px;
+    font-weight: 900;
+  }
+
+  .contact-hero h1 span {
+    color: var(--accent);
+  }
+
+  .contact-hero > p {
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.8;
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 70px;
+    padding-top: 45px;
+    padding-bottom: 100px;
+  }
+
+  .contact-info h2 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 2.8rem;
+    margin: 0 0 18px;
+  }
+
+  .contact-info > p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 42px;
+  }
+
+  .contact-detail {
+    border-top: 1px solid var(--line);
+    padding: 22px 0;
+  }
+
+  .contact-detail span {
+    display: block;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    margin-bottom: 10px;
+  }
+
+  .contact-detail a,
+  .contact-detail p {
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-detail a:hover {
+    color: var(--accent);
+  }
+
+  .contact-form {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-form label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-top: 12px;
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font: inherit;
+    border-radius: 0;
+  }
+
+  .contact-form input:focus,
+  .contact-form select:focus,
+  .contact-form textarea:focus {
+    outline: 1px solid var(--accent);
+    border-color: var(--accent);
+  }
+
+  .contact-form textarea {
+    resize: vertical;
+  }
+
+  .contact-form button {
+    margin-top: 18px;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .contact-form small {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 750px) {
+    .contact-hero {
+      padding-top: 65px;
+    }
+
+    .contact-layout {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .contact-form {
+      padding: 24px;
+    }
+  }
+</style>
