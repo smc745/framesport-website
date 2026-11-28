@@ -3,10 +3,12 @@
 import Base from "../layouts/Base.astro";
 
 const sports = [
-  {name:"Football",number:"01",href:"/portfolio#football",photo:"/images/football/football-01.JPG"},
-  {name:"Rugby",number:"02",href:"/portfolio#rugby",photo:"/images/rugby/rugby-01.JPG"},
+  {name:"Football",number:"01",href:"/portfolio/football/",photo:"/images/football/football-01.JPG"},
+  {name:"Rugby",number:"02",href:"/portfolio/rugby/",photo:"/images/rugby/rugby-01.JPG"},
   {name:"Athletics",number:"03",href:"/portfolio#athletics",photo:""},
-  {name:"Hockey",number:"04",href:"/portfolio#hockey",photo:""}
+  {name:"Hockey",number:"04",href:"/portfolio#hockey"},
+  {name:"Climbing",number:"05",href:"/portfolio/climbing",photo:"/images/climbing/image3004.jpg"},
+  
 ];
 ---
 
@@ -20,7 +22,29 @@ const sports = [
         <a class="btn" href="/portfolio">Explore the portfolio <span>↗</span></a>
         <a class="btn btn-outline" style="margin-left:8px" href="/contact">Book a photographer</a>
       </div>
-      <div class="hero-note">Football · Rugby · Athletics · Hockey · More</div>
+      <div class="hero-note">Football · Rugby · Athletics · Hockey · Climbing</div>
+    </section>
+
+    <section class="section wrap">
+      <div class="section-heading">
+        <div class="eyebrow">The action, captured</div>
+        <h2>SPORTS WE COVER.</h2>
+      </div>
+
+      <div class="sports-grid">
+        {sports.map((sport) => (
+          <a class="sport-card" href={sport.href}>
+            {sport.photo && (
+              <img src={sport.photo} alt={`${sport.name} photography`} />
+            )}
+            <div class="sport-card-copy">
+              <span>{sport.number}</span>
+              <h3>{sport.name}</h3>
+              <span class="sport-arrow">↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
     </section>
 
     <section class="section wrap">

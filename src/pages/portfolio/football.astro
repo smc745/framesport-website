@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+
+const photos = [
+  "football-01.JPG",
+  "football-02.JPG",
+  "football-03.JPG"
+];
+---
+
+<Base title="Football Photography | FRAME//SPORT">
+  <main>
+    <section class="page-intro wrap">
+      <div class="eyebrow">FRAME//SPORT · Portfolio</div>
+      <h1>FOOTBALL<span>.</span></h1>
+      <p>
+        Passion, precision and split-second moments.
+        Capturing the drama and intensity of the beautiful game.
+      </p>
+      <a class="btn btn-outline" href="/portfolio">← Back to portfolio</a>
+    </section>
+
+    <section class="section wrap">
+      <div class="gallery">
+        {photos.map((photo) => (
+          <div class="gallery-item">
+            <img
+              src={`/images/football/${photo}`}
+              alt="Football sports photography"
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="wrap section">
+      <div class="cta">
+        <div>
+          <div class="eyebrow">Clubs · Matches · Events</div>
+          <h2>LET'S CAPTURE<br />THE ACTION.</h2>
+          <p>Interested in football photography? Get in touch.</p>
+        </div>
+        <a class="btn" href="/contact">Get in touch ↗</a>
+      </div>
+    </section>
+  </main>
+</Base>
