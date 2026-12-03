@@ -1,21 +1,33 @@
 
 ---
 import Base from "../layouts/Base.astro";
+import InstagramLink from "../components/InstagramLink.astro";
 
-const sports = ["Football", "Rugby", "Athletics", "Hockey", "Other sports"];
+const sports = ["Football", "Rugby", "Cycling", "Athletics", "Hockey", "Other sports"];
 
 const galleries: Record<string, string[]> = {
   Football: [
-    "/images/football/football-01.JPG",
-    "/images/football/football-02.JPG",
-    "/images/football/football-03.JPG"
+    "/watermarked/football/football-01.JPG",
+    "/watermarked/football/football-02.JPG",
+    "/watermarked/football/football-03.JPG"
   ],
   Rugby: [
-    "/images/rugby/rugby-01.JPG",
-    "/images/rugby/rugby-02.JPG",
-    "/images/rugby/rugby-03.JPG"
+    "/watermarked/rugby/rugby-01.JPG",
+    "/watermarked/rugby/rugby-02.JPG",
+    "/watermarked/rugby/rugby-03.JPG"
   ],
-  Athletics: [],
+  Cycling: [
+  "/watermarked/cycling/CyclingImage1.JPG",
+  "/watermarked/cycling/CyclingImage2.JPG",
+  "/watermarked/cycling/CyclingImage3.JPG",
+  "/watermarked/cycling/CyclingImage4.JPG",
+  "/watermarked/cycling/CyclingImage5.JPG"
+],
+  Athletics: [
+    "/watermarked/athletics/AthleticsImage1.jpg",
+    "/watermarked/athletics/AthleticsImage2.jpg",
+    "/watermarked/athletics/AthleticsImage3.jpg"
+  ],
   Hockey: [],
   "Other sports": []
 };
@@ -161,6 +173,7 @@ const galleries: Record<string, string[]> = {
       }
     }, { passive: true });
   </script>
+  <InstagramLink />
 </Base>
 
 <style>
@@ -250,6 +263,18 @@ const galleries: Record<string, string[]> = {
       width: 38px;
       height: 48px;
       font-size: 23px;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85vh;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+      cursor: zoom-in;
+    }
+
+    .lightbox img.zoomed {
+      cursor: zoom-out;
     }
 
     .lightbox-counter {

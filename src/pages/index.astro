@@ -1,14 +1,15 @@
 
 ---
 import Base from "../layouts/Base.astro";
+import InstagramLink from "../components/InstagramLink.astro";
 
 const sports = [
-  {name:"Football",number:"01",href:"/portfolio/football/",photo:"/images/football/football-01.JPG"},
-  {name:"Rugby",number:"02",href:"/portfolio/rugby/",photo:"/images/rugby/rugby-01.JPG"},
-  {name:"Athletics",number:"03",href:"/portfolio#athletics",photo:""},
+  {name:"Football",number:"01",href:"/portfolio/football/",photo:"/watermarked/football/football-01.JPG"},
+  {name:"Rugby",number:"02",href:"/portfolio/rugby/",photo:"/watermarked/rugby/rugby-01.JPG"},
+  {name:"Athletics",number:"03",href:"/portfolio/athletics/",photo:"/watermarked/athletics/AthleticsImage2.jpg"},
   {name:"Hockey",number:"04",href:"/portfolio#hockey"},
-  {name:"Climbing",number:"05",href:"/portfolio/climbing",photo:"/images/climbing/image3004.jpg"},
-  
+  {name:"Climbing",number:"05",href:"/portfolio/climbing",photo:"/watermarked/climbing/image3004.jpg"},
+  {name:"Cycling",number:"05",href:"/portfolio/cycling",photo:"/watermarked/climbing/Cyclingimage3.JPG"}
 ];
 ---
 
@@ -31,27 +32,71 @@ const sports = [
         <h2>SPORTS WE COVER.</h2>
       </div>
 
+      
+      
       <div class="sports-grid">
-        {sports.map((sport) => (
-          <a class="sport-card" href={sport.href}>
-            {sport.photo && (
-              <img src={sport.photo} alt={`${sport.name} photography`} />
-            )}
-            <div class="sport-card-copy">
-              <span>{sport.number}</span>
-              <h3>{sport.name}</h3>
-              <span class="sport-arrow">↗</span>
-            </div>
-          </a>
-        ))}
+        <a class="sport-card" href="/portfolio/football/">
+          <img src="/watermarked/football/football-01.JPG" alt="Football photography" />
+          <div class="sport-card-copy">
+            <span>01</span>
+            <h3>Football</h3>
+            <span class="sport-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="sport-card" href="/portfolio/rugby/">
+          <img src="/watermarked/rugby/rugby-01.JPG" alt="Rugby photography" />
+          <div class="sport-card-copy">
+            <span>02</span>
+            <h3>Rugby</h3>
+            <span class="sport-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="sport-card" href="/portfolio/athletics/">
+          <img src="/watermarked/athletics/AthleticsImage2.jpg" alt="Athletics photography" />
+          <div class="sport-card-copy">
+            <span>03</span>
+            <h3>Athletics</h3>
+            <span class="sport-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="sport-card" href="/portfolio/cycling/">
+          <img src="/watermarked/cycling/CyclingImage1.JPG" alt="Cycling photography" />
+          <div class="sport-card-copy">
+            <span>04</span>
+            <h3>Cycling</h3>
+            <span class="sport-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="sport-card" href="/portfolio#hockey">
+          <div class="sport-card-copy">
+            <span>04</span>
+            <h3>Hockey</h3>
+            <span class="sport-arrow">↗</span>
+          </div>
+        </a>
+
+        <a class="sport-card" href="/portfolio/climbing">
+          <img src="/watermarked/climbing/image3004.jpg" alt="Climbing photography" />
+          <div class="sport-card-copy">
+            <span>05</span>
+            <h3>Climbing</h3>
+            <span class="sport-arrow">↗</span>
+          </div>
+        </a>
       </div>
+
+
     </section>
 
     <section class="section wrap">
       <div class="feature">
         <div class="feature-art">
           <img
-            src="/images/MainImage.JPG"
+            src="/watermarked/MainImage.JPG"
             alt="FRAME//SPORT sports photography"
           />
         </div>
@@ -83,3 +128,5 @@ const sports = [
     </section>
   </main>
 </Base>
+
+<InstagramLink />
