@@ -1,0 +1,52 @@
+---
+import Base from "../../layouts/Base.astro";
+import InstagramLink from "../../components/InstagramLink.astro";
+import EventGrid from "../../components/EventGrid.astro";
+import EventCard from "../../components/EventCard.astro";
+import { sports } from "../../data/galleries.js";
+import { getEvents } from "../../lib/events.js";
+
+const events = await getEvents();
+const groups = sports
+  .map((s) => ({ ...s, events: events.filter((e) => e.sport === s.slug) }))
+  .filter((g) => g.events.length > 0);
+---
+
+<Base
+  title="Event Photos | FRAME//SPORT"
+  description="Photos from matches and sporting events. Browse the previews and download full-quality images."
+>
+  <main>
+    <section class="page-intro wrap">
+      <div class="eyebrow">FRAME//SPORT · Event photos</div>
+      <h1>EVENT PHOTOS<span style="color:var(--accent)">.</span></h1>
+      <p>
+        Full galleries from individual matches and events. Browse the previews, then
+        download the full-quality version of any photo.
+      </p>
+    </section>
+
+    {groups.length > 0 ? (
+      groups.map((g) => (
+        <section class="section wrap" id={g.slug}>
+          <h2>{g.name}</h2>
+          <div class="gap"></div>
+          <EventGrid>
+            {g.events.map((event) => <EventCard event={event} />)}
+          </EventGrid>
+        </section>
+      ))
+    ) : (
+      <section class="section wrap">
+        <p>No events have been published yet. Check back soon.</p>
+      </section>
+    )}
+  </main>
+  <InstagramLink />
+</Base>
+
+<style>
+  .section { padding: 56px 0 8px; }
+  .gap { height: 22px; }
+  main { padding-bottom: 80px; }
+</style>

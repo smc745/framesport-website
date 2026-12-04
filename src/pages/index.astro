@@ -2,11 +2,18 @@
 ---
 import Base from "../layouts/Base.astro";
 import InstagramLink from "../components/InstagramLink.astro";
+import EventGrid from "../components/EventGrid.astro";
+import EventCard from "../components/EventCard.astro";
+import { getEvents, latestAdded } from "../lib/events.js";
+
+const events = await getEvents();
+const latest = latestAdded(events);
+const recent = events.slice(0, 3);
 
 const sports = [
   {name:"Football",number:"01",href:"/portfolio/football/",photo:"/watermarked/football/football-01.JPG"},
   {name:"Rugby",number:"02",href:"/portfolio/rugby/",photo:"/watermarked/rugby/rugby-01.JPG"},
-  {name:"Athletics",number:"03",href:"/portfolio/athletics/",photo:"/watermarked/athletics/AthleticsImage2.jpg"},
+  {name:"Athletics",number:"03",href:"/portfolio#athletics",photo:"/watermarked/athletics/AthleticsImage2.jpg"},
   {name:"Hockey",number:"04",href:"/portfolio#hockey"},
   {name:"Climbing",number:"05",href:"/portfolio/climbing",photo:"/watermarked/climbing/image3004.jpg"},
   {name:"Cycling",number:"05",href:"/portfolio/cycling",photo:"/watermarked/climbing/Cyclingimage3.JPG"}
@@ -25,6 +32,21 @@ const sports = [
       </div>
       <div class="hero-note">Football · Rugby · Athletics · Hockey · Climbing</div>
     </section>
+
+    {latest && (
+      <section class="wrap update-wrap">
+        <a class="update" href={`/${latest.sport}/${latest.slug}/`}>
+          <span class="update-tag">Just added</span>
+          <span class="update-text">
+            <strong>{latest.sportName}: {latest.title}</strong>
+            {latest.note
+              ? ` – ${latest.note}`
+              : ` – ${latest.countLabel}${latest.dateLabel ? ` from ${latest.dateLabel}` : ""}`}
+          </span>
+          <span class="update-cta">View and download ↗</span>
+        </a>
+      </section>
+    )}
 
     <section class="section wrap">
       <div class="section-heading">
@@ -53,7 +75,7 @@ const sports = [
           </div>
         </a>
 
-        <a class="sport-card" href="/portfolio/athletics/">
+        <a class="sport-card" href="/portfolio#athletics">
           <img src="/watermarked/athletics/AthleticsImage2.jpg" alt="Athletics photography" />
           <div class="sport-card-copy">
             <span>03</span>
@@ -71,13 +93,13 @@ const sports = [
           </div>
         </a>
 
-        <a class="sport-card" href="/portfolio#hockey">
+        <div class="sport-card sport-card-soon" aria-disabled="true">
           <div class="sport-card-copy">
             <span>04</span>
             <h3>Hockey</h3>
-            <span class="sport-arrow">↗</span>
+            <span class="soon">Coming soon</span>
           </div>
-        </a>
+        </div>
 
         <a class="sport-card" href="/portfolio/climbing">
           <img src="/watermarked/climbing/image3004.jpg" alt="Climbing photography" />
@@ -91,6 +113,22 @@ const sports = [
 
 
     </section>
+
+    {recent.length > 0 && (
+      <section class="section wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Event photos</div>
+            <h2>LATEST EVENTS.</h2>
+          </div>
+          <p>Full galleries from recent matches. Browse the previews and download the full-quality photos.</p>
+        </div>
+        <EventGrid>
+          {recent.map((event) => <EventCard event={event} />)}
+        </EventGrid>
+        <p class="all-events"><a class="btn btn-outline" href="/downloads">All event photos ↗</a></p>
+      </section>
+    )}
 
     <section class="section wrap">
       <div class="feature">
@@ -130,3 +168,35 @@ const sports = [
 </Base>
 
 <InstagramLink />
+
+<style>
+  .update-wrap { margin-top: 28px; }
+  .update {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    transition: border-color .2s ease;
+  }
+  .update:hover, .update:focus-visible { border-color: var(--accent); }
+  .update-tag { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+  .update-text { flex: 1; color: #d1d1d1; line-height: 1.5; }
+  .update-text strong { color: #fff; }
+  .update-cta { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+  .all-events { margin: 26px 0 0; }
+  @media (max-width: 700px) {
+    .update { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+
+    .sport-card-soon { cursor: default; }
+  .soon {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+</style>

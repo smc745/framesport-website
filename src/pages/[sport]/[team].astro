@@ -1,0 +1,73 @@
+---
+import Base from "../../layouts/Base.astro";
+import InstagramLink from "../../components/InstagramLink.astro";
+import GalleryGrid from "../../components/GalleryGrid.astro";
+import Lightbox from "../../components/Lightbox.astro";
+import CoffeeLink from "../../components/CoffeeLink.astro";
+import { buyMeACoffeeUrl } from "../../data/site.js";
+import { getEvents } from "../../lib/events.js";
+
+export async function getStaticPaths() {
+  const events = await getEvents();
+  return events.map((event) => ({
+    params: { sport: event.sport, team: event.slug },
+    props: { event }
+  }));
+}
+
+const { event } = Astro.props;
+const eyebrow = [event.sportName, event.location, event.dateLabel].filter(Boolean).join(" · ");
+const showCoffee = Boolean(buyMeACoffeeUrl) || import.meta.env.DEV;
+---
+
+<Base
+  title={`${event.title} | FRAME//SPORT`}
+  description={`${event.sportName} photos: ${event.title}. Browse the gallery and download full-quality photos.`}
+>
+  <main>
+    <section class="page-intro wrap">
+      <a class="back" href="/downloads">← All event photos</a>
+      <div class="eyebrow">{eyebrow}</div>
+      <h1>{event.title}</h1>
+      <p>
+        {event.countLabel}. Tap a photo to view it larger, or use Download to get the
+        full-quality version.
+      </p>
+      {event.note && <p>{event.note}</p>}
+      <div class="coffee-row"><CoffeeLink /></div>
+    </section>
+
+    <section class="section wrap">
+      <GalleryGrid photos={event.photos} label={`${event.title} photo`} />
+    </section>
+
+    {showCoffee && (
+      <section class="wrap thanks">
+        <p>Enjoyed the photos? A coffee helps me keep covering matches.</p>
+        <CoffeeLink />
+      </section>
+    )}
+  </main>
+
+  <Lightbox />
+  <InstagramLink />
+</Base>
+
+<style>
+  .back { display: inline-block; margin-bottom: 26px; color: var(--muted); font-size: 13px; }
+  .back:hover, .back:focus-visible { color: var(--accent); }
+  .page-intro h1 { font-size: clamp(44px, 7vw, 88px); margin: 14px 0 22px; }
+  .coffee-row { margin-top: 26px; }
+  .section { padding-top: 48px; }
+  .thanks {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 36px;
+    padding-bottom: 90px;
+    border-top: 1px solid var(--line);
+  }
+  .thanks p { margin: 0; }
+</style>

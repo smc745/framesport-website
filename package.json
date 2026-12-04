@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "watermark": "node src/scripts/watermark-images.mjs",
+    "events": "node src/scripts/build-event-images.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",

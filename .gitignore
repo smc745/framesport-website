@@ -1,1 +1,10 @@
 node_modules/
+dist/
+.astro/
+astro-context.txt
+.DS_Store
+
+# Full-size originals: not needed to build the site
+originals/
+public/images/*
+!public/images/watermarks/

@@ -19,6 +19,11 @@ const watermarkPath = path.join(
 
 const supportedExtensions = [".jpg", ".jpeg", ".png", ".webp"];
 
+// ---------- size settings ----------
+const MAX_EDGE = 1600; // px, longest side. Smaller photos are not enlarged.
+const QUALITY = 78;    // JPEG/WebP quality (lower = smaller file)
+// -----------------------------------
+
 await fs.access(watermarkPath);
 await fs.mkdir(outputFolder, { recursive: true });
 
@@ -48,43 +53,48 @@ async function processFolder(folder) {
 
       await fs.mkdir(path.dirname(outputPath), { recursive: true });
 
-      const image = sharp(inputPath);
-      const metadata = await image.metadata();
+      // Resize, apply the camera's rotation, keep raw pixels so we encode only once
+      const { data, info } = await sharp(inputPath)
+        .rotate()
+        .resize({ width: MAX_EDGE, height: MAX_EDGE, fit: "inside", withoutEnlargement: true })
+        .removeAlpha()
+        .toColourspace("srgb")
+        .raw()
+        .toBuffer({ resolveWithObject: true });
 
-      if (!metadata.width || !metadata.height) {
+      if (!info.width || !info.height) {
         console.log(`Skipping invalid image: ${relativePath}`);
         continue;
       }
 
-      const watermarkWidth = Math.round(metadata.width * 0.18);
-
       const watermark = await sharp(watermarkPath)
-        .resize({ width: watermarkWidth })
+        .resize({ width: Math.round(info.width * 0.18) })
         .png()
         .toBuffer();
 
-      const output = image.composite([
+      const output = sharp(data, {
+        raw: { width: info.width, height: info.height, channels: info.channels }
+      }).composite([
         {
           input: watermark,
-          gravity: "southeast",
           blend: "over",
-          left: Math.round(metadata.width * 0.025),
-          top: Math.round(metadata.height * 0.025)
+          left: Math.round(info.width * 0.025),
+          top: Math.round(info.height * 0.025)
         }
       ]);
 
       switch (extension) {
         case ".jpg":
         case ".jpeg":
-          await output.jpeg({ quality: 90 }).toFile(outputPath);
+          await output.jpeg({ quality: QUALITY }).toFile(outputPath);
           break;
 
         case ".png":
-          await output.png().toFile(outputPath);
+          await output.png({ compressionLevel: 9 }).toFile(outputPath);
           break;
 
         case ".webp":
-          await output.webp({ quality: 90 }).toFile(outputPath);
+          await output.webp({ quality: QUALITY }).toFile(outputPath);
           break;
       }
 

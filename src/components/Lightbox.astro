@@ -1,0 +1,123 @@
+---
+// Place once on a page that has <button data-photo data-download data-filename><img></button> items.
+---
+
+<dialog class="ev-lightbox" id="ev-lightbox" aria-label="Photo viewer">
+  <button type="button" class="ev-lb-btn ev-lb-close" aria-label="Close photo">&times;</button>
+  <div class="ev-lb-counter" id="ev-lb-counter"></div>
+  <button type="button" class="ev-lb-btn ev-lb-prev" aria-label="Previous photo">&#10094;</button>
+  <img id="ev-lb-image" src="" alt="" />
+  <button type="button" class="ev-lb-btn ev-lb-next" aria-label="Next photo">&#10095;</button>
+  <a class="ev-lb-download" id="ev-lb-download" href="#" download>Download full quality ↓</a>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#ev-lightbox");
+  const image = document.querySelector<HTMLImageElement>("#ev-lb-image");
+  const counter = document.querySelector<HTMLDivElement>("#ev-lb-counter");
+  const download = document.querySelector<HTMLAnchorElement>("#ev-lb-download");
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-photo]"));
+
+  let current = 0;
+  let touchStartX = 0;
+
+  function show(index: number) {
+    if (!buttons.length || !image) return;
+    current = (index + buttons.length) % buttons.length;
+    const btn = buttons[current];
+    const thumb = btn.querySelector("img");
+    if (!thumb) return;
+    image.src = thumb.src;
+    image.alt = thumb.alt;
+    if (counter) counter.textContent = `${current + 1} / ${buttons.length}`;
+    if (download) {
+      download.href = btn.dataset.download ?? "#";
+      download.setAttribute("download", btn.dataset.filename ?? "");
+    }
+  }
+
+  buttons.forEach((btn, i) => btn.addEventListener("click", () => { show(i); dialog?.showModal(); }));
+
+  dialog?.querySelector(".ev-lb-prev")?.addEventListener("click", () => show(current - 1));
+  dialog?.querySelector(".ev-lb-next")?.addEventListener("click", () => show(current + 1));
+  dialog?.querySelector(".ev-lb-close")?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+
+  dialog?.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+  });
+
+  image?.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+  image?.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) < 50) return;
+    show(dx > 0 ? current - 1 : current + 1);
+  }, { passive: true });
+</script>
+
+<style>
+  .ev-lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+  }
+  .ev-lightbox[open] { display: grid; place-items: center; }
+  .ev-lightbox::backdrop { background: rgba(0, 0, 0, .95); }
+
+  #ev-lb-image {
+    max-width: min(92vw, 1600px);
+    max-height: 76vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .ev-lb-btn {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: rgba(20, 20, 20, .75);
+    border: 1px solid var(--line);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .ev-lb-btn:hover, .ev-lb-btn:focus-visible { background: var(--accent); color: #090909; }
+  .ev-lb-close { top: 18px; right: 18px; font-size: 30px; }
+  .ev-lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+  .ev-lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+  .ev-lb-counter {
+    position: absolute;
+    top: 30px;
+    left: 24px;
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: var(--muted);
+  }
+  .ev-lb-download {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 22px;
+    background: var(--accent);
+    color: #090909;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ev-lb-download:hover, .ev-lb-download:focus-visible { background: #fff; }
+  @media (max-width: 700px) {
+    .ev-lb-prev, .ev-lb-next { top: auto; bottom: 90px; transform: none; }
+    #ev-lb-image { max-height: 68vh; }
+  }
+</style>

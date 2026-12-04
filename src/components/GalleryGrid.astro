@@ -1,0 +1,78 @@
+---
+// Event photo grid: low-res preview, click to enlarge, Download link for the full-quality file.
+const { photos = [], label = "photo" } = Astro.props;
+---
+
+<ul class="ev-photos">
+  {photos.map((p, i) => (
+    <li class="ev-photo">
+      <button
+        class="ev-photo-btn"
+        type="button"
+        data-photo
+        data-download={p.download}
+        data-filename={p.filename}
+        aria-label={`Enlarge ${label} ${i + 1}`}
+      >
+        <img
+          src={p.preview}
+          width={p.width}
+          height={p.height}
+          alt={`${label} ${i + 1}`}
+          loading="lazy"
+          decoding="async"
+        />
+      </button>
+      <a class="ev-dl" href={p.download} download={p.filename}>
+        <span>Download</span><span aria-hidden="true">↓</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .ev-photos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    column-width: 280px;
+    column-gap: 14px;
+  }
+  .ev-photo {
+    break-inside: avoid;
+    margin: 0 0 14px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .ev-photo-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #0c0c0c;
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .ev-photo-btn img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform .3s ease;
+  }
+  .ev-photo-btn:hover img { transform: scale(1.02); }
+  .ev-photo-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .ev-dl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 14px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #d1d1d1;
+    border-top: 1px solid var(--line);
+    transition: color .2s ease, background .2s ease;
+  }
+  .ev-dl:hover, .ev-dl:focus-visible { color: #090909; background: var(--accent); }
+</style>
