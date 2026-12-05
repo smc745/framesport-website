@@ -225,6 +225,37 @@ const galleries: Record<string, string[]> = {
     text-align: center;
   }
 
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+  }
+  .lightbox[open] { display: grid; place-items: center; }
+  .lightbox::backdrop { background: rgba(0, 0, 0, .95); }
+  .lightbox img {
+    max-width: min(92vw, 1600px);
+    max-height: 85vh;
+    object-fit: contain;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    background: none;
+    border: 0;
+    color: #fff;
+    font-size: 36px;
+    cursor: pointer;
+    z-index: 5;
+  }
+  .lightbox-close:hover { color: var(--accent); }
+
   .lightbox-counter {
     position: absolute;
     top: 18px;

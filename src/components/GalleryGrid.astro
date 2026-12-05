@@ -1,4 +1,17 @@
 ---
+interface Photo {
+  preview: string;
+  download: string;
+  filename: string;
+  width?: number;
+  height?: number;
+}
+
+interface Props {
+  photos?: Photo[];
+  label?: string;
+}
+
 // Event photo grid: low-res preview, click to enlarge, Download link for the full-quality file.
 const { photos = [], label = "photo" } = Astro.props;
 ---

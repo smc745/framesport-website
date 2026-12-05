@@ -1,6 +1,6 @@
-
 ---
 import Base from "../../layouts/Base.astro";
+import CoffeeLink from "../../components/CoffeeLink.astro";
 
 const photos = [
   "image3001.jpg",
@@ -23,6 +23,9 @@ const photos = [
         Capturing the moments that make climbing extraordinary.
       </p>
       <a class="btn btn-outline" href="/portfolio">← Back to portfolio</a>
+      
+      <CoffeeLink />
+
     </section>
 
     <section class="section wrap">
@@ -51,108 +54,9 @@ const photos = [
     </section>
   </main>
 
-
 <script>
-  const images = Array.from(
-    document.querySelectorAll(".gallery-item img")
-  );
-
-  let currentIndex = 0;
-
-  const lightbox = document.createElement("div");
-  lightbox.className = "lightbox";
-  lightbox.innerHTML = `
-    <button class="lightbox-close" aria-label="Close">&times;</button>
-    <button class="lightbox-prev" aria-label="Previous image">&#10094;</button>
-    <img src="" alt="">
-    <button class="lightbox-next" aria-label="Next image">&#10095;</button>
-  `;
-
-  document.body.appendChild(lightbox);
-
-  const lightboxImage = lightbox.querySelector("img");
-
-  function showImage(index) {
-    currentIndex = (index + images.length) % images.length;
-    lightboxImage.src = images[currentIndex].src;
-    lightboxImage.alt = images[currentIndex].alt;
-  }
-
-  images.forEach((image, index) => {
-    image.style.cursor = "zoom-in";
-    image.addEventListener("click", () => {
-      showImage(index);
-      lightbox.classList.add("active");
-    });
-  });
-
-  lightbox.querySelector(".lightbox-close").onclick = () => {
-    lightbox.classList.remove("active");
-  };
-
-  lightbox.querySelector(".lightbox-prev").onclick = () => {
-    showImage(currentIndex - 1);
-  };
-
-  lightbox.querySelector(".lightbox-next").onclick = () => {
-    showImage(currentIndex + 1);
-  };
-
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) {
-      lightbox.classList.remove("active");
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (!lightbox.classList.contains("active")) return;
-
-    if (event.key === "Escape") {
-      lightbox.classList.remove("active");
-    }
-
-    if (event.key === "ArrowRight") showImage(currentIndex + 1);
-    if (event.key === "ArrowLeft") showImage(currentIndex - 1);
-  });
-
-  let zoomLevel = 1;
-
-  function resetZoom() {
-    zoomLevel = 1;
-    lightboxImage.style.transform = "scale(1)";
-    lightboxImage.classList.remove("zoomed");
-  }
-
-  function updateZoom() {
-    lightboxImage.style.transform = `scale(${zoomLevel})`;
-
-    if (zoomLevel > 1) {
-      lightboxImage.classList.add("zoomed");
-    } else {
-      lightboxImage.classList.remove("zoomed");
-    }
-  }
-
-  // Click image to zoom in/out
-  lightboxImage.addEventListener("click", (event) => {
-    event.stopPropagation();
-
-    zoomLevel = zoomLevel === 1 ? 2 : 1;
-    updateZoom();
-  });
-
-  // Mouse wheel to zoom in/out
-  lightboxImage.addEventListener("wheel", (event) => {
-    event.preventDefault();
-
-    zoomLevel += event.deltaY < 0 ? 0.2 : -0.2;
-    zoomLevel = Math.max(1, Math.min(4, zoomLevel));
-
-    updateZoom();
-  });
-
-  // Reset zoom when changing images
-  const originalShowImage = showImage;
-  </script>
+  import { initLightbox } from "../../scripts/lightbox";
+  initLightbox();
+</script>
 
 </Base>

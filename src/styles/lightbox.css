@@ -1,0 +1,39 @@
+.gl-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.92);
+  overflow: hidden;
+}
+.gl-lightbox.active { display: flex; }
+
+.gl-lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+  cursor: zoom-in;
+  user-select: none;
+}
+.gl-lightbox img.zoomed { cursor: zoom-out; }
+
+.gl-close,
+.gl-prev,
+.gl-next {
+  position: absolute;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 1;
+}
+.gl-close { top: 1rem; right: 1.5rem; }
+.gl-close:hover { color: var(--accent); }
+.gl-prev { left: 1rem; }
+.gl-next { right: 1rem; }
+
+.gallery-item img { cursor: zoom-in; }
