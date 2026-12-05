@@ -1,42 +1,14 @@
 ---
-import { buyMeACoffeeUrl } from "../data/site.js";
-const { text = "Buy me a coffee" } = Astro.props;
-const live = Boolean(buyMeACoffeeUrl);
-const placeholder = !live && import.meta.env.DEV;
+const { username = "yourusername" } = Astro.props;
 ---
-
-{live && (
-  <a class="coffee" href={buyMeACoffeeUrl} target="_blank" rel="noopener noreferrer">
-    {text} <span aria-hidden="true">↗</span>
-  </a>
-)}
-{placeholder && (
-  <span class="coffee coffee-placeholder">
-    {text}: add your link in src/data/site.js (hidden on the live site until then)
-  </span>
-)}
+<p class="coffee">
+  Free to download. If it's useful, you can
+  <a href={`https://www.buymeacoffee.com/${username}`} target="_blank" rel="noopener">
+    ☕ buy me a coffee
+  </a>.
+</p>
 
 <style>
-  .coffee {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 20px;
-    background: #ffdd00;
-    color: #111;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    transition: transform .2s ease, background .2s ease;
-  }
-  a.coffee:hover, a.coffee:focus-visible { background: #fff; transform: translateY(-2px); }
-  .coffee-placeholder {
-    background: transparent;
-    color: var(--muted);
-    border: 1px dashed #555;
-    font-weight: 600;
-    letter-spacing: .04em;
-    text-transform: none;
-  }
+  .coffee { text-align: center; margin: 1.5rem 0; }
+  .coffee a { font-weight: 600; }
 </style>
